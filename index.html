@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <title>Tanulmányok – Index</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --maxw: 1000px; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; color:#111; line-height:1.55; }
+    header { padding: 2rem 1rem 1rem; background: #f7f7f7; border-bottom: 1px solid #eaeaea; }
+    header h1 { margin:0 0 .5rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+    main { max-width: var(--maxw); margin: 1rem auto 3rem; padding: 0 1rem; }
+    .intro { max-width: var(--maxw); margin: 1rem auto 1.5rem; padding: 0 1rem; }
+    .intro blockquote { margin: 0.6rem 0; padding: 0.6rem 0.8rem; border-left: 4px solid #ddd; background:#fafafa; }
+    .search { width: 100%; padding: .8rem 1rem; font-size: 1rem; border: 1px solid #ddd; border-radius: .6rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1rem; }
+    .card { border: 1px solid #e5e5e5; border-radius: .8rem; padding: 1rem; background: #fff; transition: box-shadow .2s ease; }
+    .card:hover { box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+    .card h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+    .card p { margin: .3rem 0 .8rem; color: #555; font-size: .95rem; }
+    .card a { text-decoration: none; padding: .6rem .8rem; display: inline-block; border: 1px solid #ddd; border-radius: .5rem; }
+    footer { max-width: var(--maxw); margin: 0 auto; padding: 1rem; color:#666; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tanulmányok</h1>
+    <p>Válogatás a LaTeX-ből konvertált írásokból.</p>
+  </header>
+
+  <section class="intro">
+    <p>A mitológiában megjelennek a valós események torzult emlékei (euhemerizmus). Így jogosan várhatjuk, hogy tanulmányozva a mítoszokat az emberiség közös múltjának árnyékára is rábukkanunk.</p>
+
+<p>Minden ma élő ember Noé leszármazottja. Noé családja minden bizonnyal tudott a teremtésről, az Édenről, a bukásról, az erőszakosság térnyeréséről és természetesen az özönvízről is. Voltak alapvető ismereteik Istenről, az ígéretekről, sátánról, a pokolról és talán az eljövendő ítéletről is. Az ismeret ezen a ponton volt utoljára viszonylag tiszta az ősi világban. Noé leszármazottjai Bábel jegyében elfeledkeztek Istenről. Hamis isteneket kezdtek el imádni,</p>
+
+<blockquote><em>„mint akik Isten igazságát hazugsággal cserélték fel, és a teremtett dolgokat tisztelték és szolgálták a Teremtő helyett”</em></blockquote>
+<p style="text-align:right;margin-top:-0.5rem;">(Róma 1:25)</p>
+
+<p>De mivel minden nemzetség Noé családjából származik, a korábbi ismereteknek széles körben meg kellett maradnia valamilyen formában, és be kellett, hogy épüljenek a különböző népek hiedelemvilágába.</p>
+  </section>
+
+  <main>
+    <input class="search" id="q" type="search" placeholder="Keresés cím és leírás szerint…">
+
+    <section class="grid" id="list">
+      
+      <article class="card" data-text="skandináv mitológia áttekintés az északi istenekről és mítoszokról, az edda-énekek és sagák alapján.">
+        <h2>Skandináv mitológia</h2>
+        <p>Áttekintés az északi istenekről és mítoszokról, az Edda-énekek és sagák alapján.</p>
+        <a href="tanulmanyok/Skandinav_mitologia.html">Megnyitás</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="y"></span> Szerző</p>
+  </footer>
+
+  <script>
+    // kereső – kliens oldali szűrés
+    const q = document.getElementById('q');
+    const cards = [...document.querySelectorAll('.card')];
+    q.addEventListener('input', () => {
+      const s = q.value.toLowerCase().trim();
+      cards.forEach(c => {
+        const hay = (c.innerText + ' ' + (c.dataset.text || '')).toLowerCase();
+        c.style.display = hay.includes(s) ? '' : 'none';
+      });
+    });
+    // év a láblécben
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
